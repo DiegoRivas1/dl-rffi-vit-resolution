@@ -30,7 +30,7 @@ from src.utils.config import load_config
 REGEN, FIXED = "STFT regenerada (ventana = n_fft)", "STFT de ventana fija"
 
 
-def eval_run(run, runs_dir, mode, device):
+def eval_run(run, runs_dir, mode, device, with_pi=False):
     run_dir = Path(runs_dir) / run
     cfg = load_config(run_dir / "config_snapshot.yaml")
     pre, subset, splits = load_all(cfg)
@@ -58,8 +58,13 @@ def eval_run(run, runs_dir, mode, device):
     rows = []
     for label, hw, in_name, make in cases:
         X = make()
-        for patch, ref in (("fijo", None), ("escalado", hw_tr)):
+        variants = [("fijo", None, "dct"), ("escalado", hw_tr, "dct")]
+        if with_pi and cfg.model.type == "vit":          # PI-resize solo aplica al kernel libre del ViT (MSViT usa SC-Conv)
+            variants.append(("escalado_pi", hw_tr, "pi"))
+        for patch, ref, method in variants:
             model.ref_hw = ref
+            if hasattr(model, "patch_method"):
+                model.patch_method = method
             yt, yp = predict(model, make_loader(TensorDataset(X, Y), 256, False), device)
             m = compute_metrics(yt, yp, n_cls)
             rows.append({"experiment": run, "model": cfg.model.type, "seed": cfg.experiment.seed, "R_train": r_tr,
@@ -69,7 +74,7 @@ def eval_run(run, runs_dir, mode, device):
     model.ref_hw = None
     df = pd.DataFrame(rows)
     (run_dir / "metrics").mkdir(parents=True, exist_ok=True)
-    df.to_csv(run_dir / "metrics" / f"eval_scaled_patch_{mode}.csv", index=False)
+    df.to_csv(run_dir / "metrics" / f"eval_scaled_patch_{mode}{'_pi' if with_pi else ''}.csv", index=False)
     return df
 
 
@@ -78,14 +83,15 @@ def main():
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--runs-dir", default="runs")
     ap.add_argument("--mode", default="bilinear", choices=["bilinear", "bicubic", "nearest"])
+    ap.add_argument("--pi", action="store_true", help="añade el PI-resize de FlexiViT como tercera variante de parche (solo ViT)")
     ap.add_argument("--device", default=None)
     a = ap.parse_args()
     device = torch.device(a.device or ("cuda" if torch.cuda.is_available() else "cpu"))
-    df = pd.concat([eval_run(r, a.runs_dir, a.mode, device) for r in a.runs], ignore_index=True)
+    df = pd.concat([eval_run(r, a.runs_dir, a.mode, device, a.pi) for r in a.runs], ignore_index=True)
     g = df.groupby(["entrada", "H", "W", "R_test", "model", "parche"])["accuracy"]
     summ = g.agg(["mean", "std", "count"]).round(4).reset_index().drop(columns=["H", "W"])
     out = Path("figures/comparison"); out.mkdir(parents=True, exist_ok=True)
-    path = out / f"scaled_patch__summary__mode-{a.mode}_n_runs-{df['experiment'].nunique()}.csv"
+    path = out / f"scaled_patch{'_pi' if a.pi else ''}__summary__mode-{a.mode}_n_runs-{df['experiment'].nunique()}.csv"
     summ.to_csv(path, index=False)
     wide = summ.assign(v=summ["mean"].map("{:.3f}".format) + " ± " + summ["std"].fillna(0).map("{:.3f}".format))
     wide = wide.pivot_table(index=["entrada", "R_test"], columns=["model", "parche"], values="v", aggfunc="first", sort=False)

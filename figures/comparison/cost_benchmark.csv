@@ -1,0 +1,15 @@
+model,resolution,patch,params_M,tokens,gflops,lat_ms_b1,lat_ms_b64,device
+ViT,R32x32,fijo,2.696,17,0.092,3.18,34.29,cpu
+ViT,R32x32,escalado,2.696,65,0.3654,6.07,122.65,cpu
+ViT,R64x64,fijo,2.696,65,0.3661,3.94,121.06,cpu
+ViT,R96x64,fijo,2.696,97,0.5606,5.32,222.91,cpu
+ViT,R96x64,escalado,2.696,65,0.3679,5.88,122.58,cpu
+ViT,R128x128,fijo,2.696,257,1.6749,18.49,627.29,cpu
+ViT,R128x128,escalado,2.696,65,0.3724,4.7,184.25,cpu
+MSViT,R32x32,fijo,3.257,64,0.0644,5.86,43.37,cpu
+MSViT,R32x32,escalado,3.257,256,0.2609,11.14,133.1,cpu
+MSViT,R64x64,fijo,3.257,256,0.261,8.12,171.46,cpu
+MSViT,R96x64,fijo,3.257,384,0.3939,11.32,233.46,cpu
+MSViT,R96x64,escalado,3.257,256,0.261,8.3,151.46,cpu
+MSViT,R128x128,fijo,3.257,1024,1.0701,17.63,834.77,cpu
+MSViT,R128x128,escalado,3.257,256,0.2614,8.35,146.19,cpu

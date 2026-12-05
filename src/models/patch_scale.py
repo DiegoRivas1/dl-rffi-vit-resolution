@@ -30,6 +30,34 @@ def rescale_patch_kernel(weight, patch):
     return out * math.sqrt(p / ph) * math.sqrt(p / pw)
 
 
+def _bilinear_matrix(n_in, n_out):
+    """B (n_out x n_in): resize bilineal 1D (centros de pixel, sin antialias)."""
+    B = torch.zeros(n_out, n_in)
+    s = n_in / n_out
+    for i in range(n_out):
+        x = min(max((i + 0.5) * s - 0.5, 0), n_in - 1)
+        i0 = int(math.floor(x)); i1 = min(i0 + 1, n_in - 1); f = x - i0
+        B[i, i0] += 1 - f; B[i, i1] += f
+    return B
+
+
+@torch.no_grad()
+def pi_resize_patch_kernel(weight, patch):
+    """PI-resize de FlexiViT (Beyer et al., 2023): w_hat = pinv(B^T) w, con B el resize bilineal 2D = kron(Bh, Bw).
+
+    Referencia para comparar con rescale_patch_kernel (DCT). weight: (D, C, p, p) -> (D, C, ph, pw).
+    """
+    D, C, p, _ = weight.shape
+    ph, pw = patch
+    B = torch.kron(_bilinear_matrix(p, ph), _bilinear_matrix(p, pw)).to(weight.device, torch.float32)
+    P = torch.linalg.pinv(B.T)                                            # (ph*pw) x (p*p)
+    out = weight.reshape(D * C, p * p).to(torch.float32) @ P.T
+    return out.reshape(D, C, ph, pw).to(weight.dtype)
+
+
+PATCH_METHODS = {"dct": rescale_patch_kernel, "pi": pi_resize_patch_kernel}
+
+
 if __name__ == "__main__":
     import torch.nn.functional as F
     torch.manual_seed(0)
