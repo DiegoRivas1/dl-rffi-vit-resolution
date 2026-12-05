@@ -8,6 +8,7 @@ Como referencia, la misma estadística dentro de train (cada señal contra las d
 Un solapamiento real se vería como duplicados exactos o como una cola de similitud cercana a 1 muy superior a la referencia.
 
     python -m scripts.check_split_leakage --config configs/preprocess/manysig_eq1.yaml
+    python -m scripts.check_split_leakage --selftest      # prueba sintética (sin datos)
 """
 import argparse, hashlib, json
 from pathlib import Path
@@ -66,8 +67,11 @@ def analyse(iq, y, splits, thresholds=(0.99, 0.999)):
 
 
 def main():
+    if "--selftest" in __import__("sys").argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
+    ap.add_argument("--selftest", action="store_true", help="solo corre la prueba sintética")
     ap.add_argument("--out", default="figures/comparison/split_leakage.json")
     a = ap.parse_args()
     from src.utils.config import load_config
@@ -83,7 +87,7 @@ def main():
     print(json.dumps(rep, indent=2))
 
 
-if __name__ == "__main__":
+def selftest():
     # prueba en aislado con datos sintéticos: una señal duplicada y otra casi duplicada entre train y test
     rng = np.random.default_rng(0)
     iq = (rng.standard_normal((60, 256)) + 1j * rng.standard_normal((60, 256))).astype(np.complex64)
@@ -94,3 +98,8 @@ if __name__ == "__main__":
     print(json.dumps(r["exactos"])); print(r["similitud"]["test_vs_train"])
     assert r["exactos"]["train_vs_test"] >= 1 and r["similitud"]["test_vs_train"][">0.99"] >= 0.2
     print("prueba sintética: OK")
+
+
+if __name__ == "__main__":
+    import sys
+    selftest() if "--selftest" in sys.argv else main()
