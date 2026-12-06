@@ -22,11 +22,12 @@ def flat_unit(iq):
     return x / (np.linalg.norm(x, axis=1, keepdims=True) + 1e-12)
 
 
-def max_cosine(a, b, ya, yb, exclude_self=False, chunk=1024):
-    """Para cada fila de b, similitud máxima con filas de a del mismo transmisor."""
+def max_cosine(a, b, ya, yb, exclude_self=False, chunk=1024, other_class=False):
+    """Para cada fila de b, similitud máxima con filas de a del mismo transmisor (o de otros transmisores si other_class)."""
     out = np.full(len(b), -1.0, dtype=np.float32)
     for c in np.unique(yb):
-        ib, ia = np.where(yb == c)[0], np.where(ya == c)[0]
+        ib = np.where(yb == c)[0]
+        ia = np.where(ya != c)[0] if other_class else np.where(ya == c)[0]
         if len(ia) == 0:
             continue
         for s in range(0, len(ib), chunk):
@@ -60,6 +61,9 @@ def analyse(iq, y, splits, thresholds=(0.99, 0.999)):
         return d
     if "train" in U:
         rep["similitud"]["referencia_train_vs_train"] = summarize(max_cosine(U["train"], U["train"], Y["train"], Y["train"], True))
+        # contraste: similitud máxima con señales de OTRO transmisor (si es parecida a la del mismo transmisor, la medida no discrimina)
+        rep["similitud"]["contraste_test_vs_train_otro_transmisor"] = summarize(
+            max_cosine(U["train"], U[keys[-1]], Y["train"], Y[keys[-1]], other_class=True))
         for k in keys:
             if k != "train":
                 rep["similitud"][f"{k}_vs_train"] = summarize(max_cosine(U["train"], U[k], Y["train"], Y[k]))
