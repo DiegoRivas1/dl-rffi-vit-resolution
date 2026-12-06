@@ -50,6 +50,7 @@ class ViT(nn.Module):
         self.p = p
         self.grid0 = (H // p, W // p)
         self.patch_method = "dct"   # "dct" (propuesto) o "pi" (PI-resize de FlexiViT); solo aplica si ref_hw está fijado
+        self.ablation = None    # ablación (solo evaluación): None | "pool" | "dense"; requiere ref_hw. Ver scripts/eval_patch_ablation.py
         self.ref_hw = None      # variante de evaluación: si se fija a (H, W) de entrenamiento, el parche escala con la entrada
         self.patch_embed = nn.Conv2d(in_chans, embed_dim, p, p)
         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
@@ -90,9 +91,46 @@ class ViT(nn.Module):
         self.pos_embed = nn.Parameter(new)
         self.grid0 = (gh, gw)
 
+    def _tokens_ablation(self, x):
+        """Ablación que separa el tamaño del parche de la correspondencia token--embedding posicional (solo ampliación).
+
+        pool : parche FIJO (p x p) y luego agrupación media de los tokens a la rejilla de entrenamiento; se usa el
+               pos_embed sin interpolar. La rejilla coincide con la del entrenamiento, pero cada parche cubre
+               una región física distinta de la original.
+        dense: parche ESCALADO (mismo kernel reescalado que el método propuesto) con paso p, de modo que la rejilla de
+               tokens crece como con parche fijo y el pos_embed se interpola. El tamaño del parche es el correcto,
+               pero la correspondencia con el pos_embed cambia.
+        """
+        B, _, H, W = x.shape
+        if self.ablation == "pool":
+            if H % self.p or W % self.p:
+                raise ValueError(f"Entrada {H}x{W} no es múltiplo del parche {self.p}.")
+            t = self.patch_embed(x)                                             # (B, D, gh, gw)
+            if t.shape[-2] < self.grid0[0] or t.shape[-1] < self.grid0[1]:
+                raise ValueError("La ablación 'pool' solo aplica a ampliación.")
+            t = F.adaptive_avg_pool2d(t, self.grid0).flatten(2).transpose(1, 2)
+            pos = self.pos_embed
+        elif self.ablation == "dense":
+            from .patch_scale import PATCH_METHODS
+            ph, pw = self.p * H / self.ref_hw[0], self.p * W / self.ref_hw[1]
+            if ph != int(ph) or pw != int(pw) or ph < self.p or pw < self.p or (int(ph) - self.p) % 2 or (int(pw) - self.p) % 2:
+                raise ValueError(f"Ablación 'dense': parche ({ph}, {pw}) no admite relleno simétrico o es una reducción.")
+            pt = (int(ph), int(pw))
+            k = PATCH_METHODS[self.patch_method](self.patch_embed.weight, pt).to(x.dtype)
+            t = F.conv2d(x, k, self.patch_embed.bias, stride=self.p, padding=((pt[0] - self.p) // 2, (pt[1] - self.p) // 2))
+            gh, gw = t.shape[-2:]
+            t = t.flatten(2).transpose(1, 2)
+            pos = self._pos(gh, gw)
+        else:
+            raise ValueError(self.ablation)
+        t = torch.cat([self.cls_token.expand(B, -1, -1), t], dim=1)
+        return self.pos_drop(t + pos.to(t.dtype))
+
     def forward(self, x):
         B, _, H, W = x.shape
-        if self.ref_hw is not None and (H, W) != tuple(self.ref_hw):
+        if self.ablation is not None and self.ref_hw is not None and (H, W) != tuple(self.ref_hw):
+            x = self._tokens_ablation(x)
+        elif self.ref_hw is not None and (H, W) != tuple(self.ref_hw):
             # Parche escalado: la rejilla de tokens es la de entrenamiento, así que el pos_embed NO se interpola.
             from .patch_scale import PATCH_METHODS
             ph, pw = self.p * H / self.ref_hw[0], self.p * W / self.ref_hw[1]
