@@ -1,0 +1,33 @@
+experiment,model,seed,R_train,R_test,H,W,entrada,variante,accuracy,f1_macro
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,redimensionada (bilinear),fijo,0.161,0.08899336723158462
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,redimensionada (bilinear),escalado,0.7453888888888889,0.7267756223004284
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,redimensionada (bilinear),pool,0.20577777777777778,0.15338535027959202
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,redimensionada (bilinear),dense,0.1625,0.06683832205956498
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT regenerada (ventana = n_fft),fijo,0.20794444444444443,0.10924047952404149
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT regenerada (ventana = n_fft),escalado,0.291,0.17504601405606043
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT regenerada (ventana = n_fft),pool,0.2786666666666667,0.20225886587644604
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT regenerada (ventana = n_fft),dense,0.22277777777777777,0.1392560154686822
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,redimensionada (bilinear),fijo,0.15633333333333332,0.07940260477810727
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,redimensionada (bilinear),escalado,0.792,0.7852605279645148
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,redimensionada (bilinear),pool,0.18733333333333332,0.09154913156024734
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,redimensionada (bilinear),dense,0.1658888888888889,0.08513561052693068
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT regenerada (ventana = n_fft),fijo,0.16755555555555557,0.05085754295042613
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT regenerada (ventana = n_fft),escalado,0.25966666666666666,0.14920534935554686
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT regenerada (ventana = n_fft),pool,0.17627777777777778,0.1390952536772067
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT regenerada (ventana = n_fft),dense,0.18194444444444444,0.09728359339196734
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT de ventana fija,fijo,0.1735,0.07361301820990977
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT de ventana fija,escalado,0.4313888888888889,0.3750533538857468
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT de ventana fija,pool,0.19577777777777777,0.14204322861341245
+f4_vit_multi_r64,vit,42,R64x64,R96x64,96,64,STFT de ventana fija,dense,0.21883333333333332,0.13349786208756864
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT de ventana fija,fijo,0.14455555555555555,0.09612413825839093
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT de ventana fija,escalado,0.3710555555555556,0.30995585945096044
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT de ventana fija,pool,0.19377777777777777,0.10812304968284976
+f4_vit_multi_r64,vit,42,R64x64,R128x128,128,128,STFT de ventana fija,dense,0.16633333333333333,0.08689852311353036
+f4_vit_multi_r64,vit,42,R64x64,R128x64,128,64,STFT de ventana fija,fijo,0.1695,0.0839259627965372
+f4_vit_multi_r64,vit,42,R64x64,R128x64,128,64,STFT de ventana fija,escalado,0.37822222222222224,0.31097149150185976
+f4_vit_multi_r64,vit,42,R64x64,R128x64,128,64,STFT de ventana fija,pool,0.16816666666666666,0.07215243746324645
+f4_vit_multi_r64,vit,42,R64x64,R128x64,128,64,STFT de ventana fija,dense,0.1525,0.09177900629178902
+f4_vit_multi_r64,vit,42,R64x64,R64x128,64,128,STFT de ventana fija,fijo,0.3451666666666667,0.3036560089616573
+f4_vit_multi_r64,vit,42,R64x64,R64x128,64,128,STFT de ventana fija,escalado,0.9167222222222222,0.9164885282101113
+f4_vit_multi_r64,vit,42,R64x64,R64x128,64,128,STFT de ventana fija,pool,0.4602222222222222,0.36125827705605745
+f4_vit_multi_r64,vit,42,R64x64,R64x128,64,128,STFT de ventana fija,dense,0.32405555555555554,0.2723454993197627

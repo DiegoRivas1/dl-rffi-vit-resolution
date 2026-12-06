@@ -1,0 +1,25 @@
+experiment,model,seed,R_train,R_test,H,W,entrada,parche,accuracy,f1_macro
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R64x64,64,64,STFT regenerada (ventana = n_fft),fijo,0.9035,0.903986885438372
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R64x64,64,64,STFT regenerada (ventana = n_fft),escalado,0.9035,0.903986885438372
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R32x32,32,32,STFT regenerada (ventana = n_fft),fijo,0.19283333333333333,0.11567172096640166
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R32x32,32,32,STFT regenerada (ventana = n_fft),escalado,0.33394444444444443,0.2991232979310934
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R32x32,32,32,redimensionada (bilinear),fijo,0.17183333333333334,0.12578650399200444
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R32x32,32,32,redimensionada (bilinear),escalado,0.41955555555555557,0.3591276442153881
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R96x64,96,64,STFT regenerada (ventana = n_fft),fijo,0.2637777777777778,0.1663580224020175
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R96x64,96,64,STFT regenerada (ventana = n_fft),escalado,0.3615555555555556,0.27464315346002316
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R96x64,96,64,redimensionada (bilinear),fijo,0.29194444444444445,0.2136153455217887
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R96x64,96,64,redimensionada (bilinear),escalado,0.8782777777777778,0.8771907530420616
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x128,128,128,STFT regenerada (ventana = n_fft),fijo,0.16411111111111112,0.08960332527680419
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x128,128,128,STFT regenerada (ventana = n_fft),escalado,0.29433333333333334,0.20473035259910435
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x128,128,128,redimensionada (bilinear),fijo,0.23527777777777778,0.159521347792044
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x128,128,128,redimensionada (bilinear),escalado,0.8789444444444444,0.878986288066852
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R32x32,32,32,STFT de ventana fija,fijo,0.1433888888888889,0.13204352115077167
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R32x32,32,32,STFT de ventana fija,escalado,0.6517777777777778,0.6459181579332124
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R96x64,96,64,STFT de ventana fija,fijo,0.26711111111111113,0.18849592316722064
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R96x64,96,64,STFT de ventana fija,escalado,0.49244444444444446,0.43816559803142985
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x128,128,128,STFT de ventana fija,fijo,0.24622222222222223,0.17397057614739264
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x128,128,128,STFT de ventana fija,escalado,0.3861111111111111,0.30923948735470924
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x64,128,64,STFT de ventana fija,fijo,0.24366666666666667,0.16347847012342287
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R128x64,128,64,STFT de ventana fija,escalado,0.38316666666666666,0.30599635475839126
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R64x128,64,128,STFT de ventana fija,fijo,0.31277777777777777,0.2731773310209072
+f4_msvit_multi_r64_s45,msvit,45,R64x64,R64x128,64,128,STFT de ventana fija,escalado,0.8807777777777778,0.8810225509782

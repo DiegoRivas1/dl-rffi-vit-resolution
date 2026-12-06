@@ -1,0 +1,35 @@
+,,,accuracy,accuracy,accuracy,f1_macro,f1_macro,f1_macro
+,,,mean,std,count,mean,std,count
+entrada,R_test,variante,,,,,,
+redimensionada (bilinear),R96x64,fijo,0.1677,0.017,5,0.1137,0.0153,5
+redimensionada (bilinear),R96x64,escalado,0.7163,0.0384,5,0.6983,0.0412,5
+redimensionada (bilinear),R96x64,pool,0.1791,0.0152,5,0.0969,0.0348,5
+redimensionada (bilinear),R96x64,dense,0.1626,0.0028,5,0.0807,0.0199,5
+STFT regenerada (ventana = n_fft),R96x64,fijo,0.1968,0.0324,5,0.1137,0.0275,5
+STFT regenerada (ventana = n_fft),R96x64,escalado,0.2532,0.0503,5,0.1604,0.0438,5
+STFT regenerada (ventana = n_fft),R96x64,pool,0.2056,0.0426,5,0.1458,0.0417,5
+STFT regenerada (ventana = n_fft),R96x64,dense,0.1899,0.0206,5,0.1115,0.0277,5
+redimensionada (bilinear),R128x128,fijo,0.1638,0.0082,5,0.075,0.019,5
+redimensionada (bilinear),R128x128,escalado,0.7625,0.0208,5,0.7519,0.026,5
+redimensionada (bilinear),R128x128,pool,0.1702,0.0096,5,0.0671,0.0234,5
+redimensionada (bilinear),R128x128,dense,0.166,0.0043,5,0.0781,0.0219,5
+STFT regenerada (ventana = n_fft),R128x128,fijo,0.1703,0.0429,5,0.0797,0.0431,5
+STFT regenerada (ventana = n_fft),R128x128,escalado,0.2298,0.0423,5,0.1276,0.0297,5
+STFT regenerada (ventana = n_fft),R128x128,pool,0.1769,0.0132,5,0.0869,0.0381,5
+STFT regenerada (ventana = n_fft),R128x128,dense,0.1568,0.0571,5,0.0803,0.0298,5
+STFT de ventana fija,R96x64,fijo,0.1741,0.0203,5,0.1051,0.0497,5
+STFT de ventana fija,R96x64,escalado,0.3562,0.0596,5,0.3004,0.0624,5
+STFT de ventana fija,R96x64,pool,0.1687,0.0243,5,0.099,0.0281,5
+STFT de ventana fija,R96x64,dense,0.1739,0.0322,5,0.0911,0.0313,5
+STFT de ventana fija,R128x128,fijo,0.1526,0.0156,5,0.0762,0.0127,5
+STFT de ventana fija,R128x128,escalado,0.2915,0.074,5,0.2248,0.0878,5
+STFT de ventana fija,R128x128,pool,0.1691,0.0157,5,0.0715,0.0228,5
+STFT de ventana fija,R128x128,dense,0.1623,0.0128,5,0.086,0.0121,5
+STFT de ventana fija,R128x64,fijo,0.1744,0.0164,5,0.0974,0.0284,5
+STFT de ventana fija,R128x64,escalado,0.2892,0.073,5,0.2207,0.0829,5
+STFT de ventana fija,R128x64,pool,0.1583,0.0149,5,0.0773,0.0144,5
+STFT de ventana fija,R128x64,dense,0.1632,0.0077,5,0.0743,0.0151,5
+STFT de ventana fija,R64x128,fijo,0.3461,0.0343,5,0.3143,0.0473,5
+STFT de ventana fija,R64x128,escalado,0.9053,0.0131,5,0.9053,0.0129,5
+STFT de ventana fija,R64x128,pool,0.4992,0.0881,5,0.4508,0.1106,5
+STFT de ventana fija,R64x128,dense,0.3598,0.0613,5,0.3236,0.0561,5
